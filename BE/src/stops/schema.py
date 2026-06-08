@@ -1,16 +1,6 @@
-from sqlalchemy import Double, Enum, ForeignKey, Table, Column, Text, DateTime
+from sqlalchemy import Double, ForeignKey, Table, Column, Text, DateTime, Boolean
 from sqlalchemy.dialects.postgresql import UUID
 from src.database.execution import db_client
-
-status_enum = Enum(
-    "active",
-    "disabled",
-    "in_progress",
-    "arrived",
-    "under_maintenance",
-    "delayed",
-    name="status",
-)
 
 stops = Table(
     "stops",
@@ -20,14 +10,8 @@ stops = Table(
     Column("name", Text),
     Column("latitude", Double),
     Column("longitude", Double),
-    Column("status", status_enum),
+    Column("is_deleted", Boolean, default=False),
     Column("created_at", DateTime, nullable=False, **db_client.default_now),
-    Column(
-        "updated_at",
-        DateTime,
-        nullable=False,
-        onupdate=db_client.now,
-        **db_client.default_now,
-    ),
+    Column("updated_at", DateTime, nullable=False, onupdate=db_client.now, **db_client.default_now),
     Column("deleted_at", DateTime, nullable=True),
 )

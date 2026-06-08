@@ -58,3 +58,6 @@ class StudentQueries:
         stmt = delete(students).where(students.c.id == user_id).returning(students)
         result = self.db_client.execute_one(stmt)
         return result
+
+
+
